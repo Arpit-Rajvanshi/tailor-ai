@@ -1,0 +1,247 @@
+/* 
+   TailorTalk AI - THE LUMINAL VOID (Official Design System)
+   Theme: High-End Stealth SaaS
+   Colors: Neon Emerald (#86fea7), Slate Void (#060e20), bioluminescent highlights
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg-void: #060e20;
+    --bg-surface: #091328;
+    --bg-card: rgba(25, 37, 64, 0.4);
+    --primary-neon: #86fea7;
+    --primary-glow: rgba(134, 254, 167, 0.4);
+    --accent-blue: #3b82f6;
+    --text-on-surface: #dee5ff;
+    --text-on-variant: #a3aac4;
+    --glass-blur: blur(20px);
+    --border-ghost: rgba(64, 72, 93, 0.2);
+}
+
+/* 1. RESET & CORE CANVAS */
+.stApp {
+    background-color: var(--bg-void);
+    color: var(--text-on-surface);
+    font-family: 'Inter', sans-serif;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(134, 254, 167, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 40%);
+}
+
+/* Hide standard Streamlit clutter */
+header { visibility: hidden; }
+footer { visibility: hidden; }
+[data-testid="stSidebarNav"] { display: none; }
+
+/* 2. NAVIGATION & HERO (Editorial Scale) */
+.hero-container {
+    text-align: center;
+    padding: 4rem 0 2rem 0;
+    animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(180deg, #FFFFFF 0%, #a3aac4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--primary-neon);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    opacity: 0.8;
+}
+
+/* 3. SIDEBAR (The Control Rail) */
+[data-testid="stSidebar"] {
+    background: rgba(6, 14, 32, 0.8) !important;
+    backdrop-filter: var(--glass-blur);
+    border-right: 1px solid var(--border-ghost);
+}
+
+.sidebar-widget {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-ghost);
+    transition: all 0.3s;
+}
+
+.sidebar-widget:hover {
+    border-color: rgba(134, 254, 167, 0.3);
+    background: rgba(25, 37, 64, 0.6);
+}
+
+.status-pulse {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-neon);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    box-shadow: 0 0 10px var(--primary-glow);
+    animation: pulseGlow 2s infinite;
+}
+
+/* 4. CHAT INTERFACE (The Void Stacking) */
+.chat-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.chat-bubble-void {
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    position: relative;
+    max-width: 85%;
+}
+
+.chat-bubble-void.user {
+    background: linear-gradient(135deg, var(--primary-neon), #3bb668);
+    color: #002910;
+    align-self: flex-end;
+    font-weight: 500;
+    border-bottom-right-radius: 2px;
+    box-shadow: 0 10px 30px rgba(134, 254, 167, 0.15);
+}
+
+.chat-bubble-void.ai {
+    background: var(--bg-surface);
+    color: var(--text-on-surface);
+    align-self: flex-start;
+    border: 1px solid var(--border-ghost);
+    border-bottom-left-radius: 2px;
+    backdrop-filter: blur(10px);
+}
+
+/* 5. DISCOVERY CARDS (The Asset Grid) */
+.asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.asset-card {
+    background: var(--bg-surface);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-ghost);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.asset-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-neon);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 15px rgba(134, 254, 167, 0.1);
+}
+
+.asset-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at top right, rgba(134, 254, 167, 0.05), transparent 70%);
+    pointer-events: none;
+}
+
+.asset-icon-box {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.asset-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.asset-meta {
+    font-size: 0.75rem;
+    color: var(--text-on-variant);
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 12px;
+}
+
+.asset-badge {
+    background: rgba(134, 254, 167, 0.1);
+    color: var(--primary-neon);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* 6. INPUT REVOLUTION */
+[data-testid="stChatInput"] {
+    background: transparent !important;
+    padding-bottom: 3rem !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    background: rgba(9, 19, 40, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-ghost) !important;
+    border-radius: 16px !important;
+    color: white !important;
+    padding: 1.25rem !important;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.4) !important;
+}
+
+[data-testid="stChatInput"] textarea:focus {
+    border-color: var(--primary-neon) !important;
+    box-shadow: 0 0 20px rgba(134, 254, 167, 0.1) !important;
+}
+
+/* 7. ANIMATIONS */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(134, 254, 167, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(134, 254, 167, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(134, 254, 167, 0); }
+}
+
+/* CUSTOM WIDGETS OVERRIDE */
+.stSlider [data-baseweb="slider"] {
+    margin-top: 2rem;
+}
+
+.stSlider [data-baseweb="slider"] > div {
+    background: var(--bg-void) !important;
+}
+
+.stSlider [data-baseweb="slider"] [role="slider"] {
+    background-color: var(--primary-neon) !important;
+    border: none !important;
+    box-shadow: 0 0 15px var(--primary-glow) !important;
+}

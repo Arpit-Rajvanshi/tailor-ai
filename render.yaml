@@ -1,0 +1,24 @@
+# Render Deployment Configuration
+
+services:
+  - type: web
+    name: tailortalk-backend
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_APPLICATION_CREDENTIALS_JSON
+        sync: false
+      - key: DRIVE_SHARED_FOLDER_ID
+        sync: false
+
+  - type: web
+    name: tailortalk-frontend
+    env: python
+    buildCommand: pip install -r frontend/requirements.txt
+    startCommand: streamlit run frontend/app.py --server.port $PORT
+    envVars:
+      - key: API_BASE_URL
+        value: https://tailortalk-backend.onrender.com
